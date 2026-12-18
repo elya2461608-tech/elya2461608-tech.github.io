@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Илья Прохоров — @angel_lover</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0b;
+      --surface: #121214;
+      --surface-hover: #19191c;
+      --text: #f2f2f3;
+      --text-muted: #8c8c94;
+      --border: #242428;
+      --accent: #ffffff;
+      --btn-text: #0a0a0b;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f4f2;
+      --surface: #ffffff;
+      --surface-hover: #eaeae6;
+      --text: #111112;
+      --text-muted: #66666e;
+      --border: #dcdcd6;
+      --accent: #111112;
+      --btn-text: #f4f4f2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .brand {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .theme-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--text-muted);
+      background: var(--surface);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 96px 0 80px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .handle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: inline-block;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 24px;
+    }
+
+    .lead {
+      font-size: clamp(17px, 2.2vw, 21px);
+      color: var(--text-muted);
+      max-width: 680px;
+      font-weight: 300;
+      margin-bottom: 36px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--btn-text);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface);
+      border-color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 40px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding-top: 4px;
+    }
+
+    .section-content h2 {
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .section-content p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      max-width: 660px;
+    }
+
+    /* Cards / Projects */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: border-color 0.2s, background-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      border-color: var(--text-muted);
+      background-color: var(--surface-hover);
+    }
+
+    .card-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Stack / Skills list */
+    .spec-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      gap: 16px;
+    }
+
+    .spec-key {
+      color: var(--text-muted);
+    }
+
+    .spec-val {
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      padding: 48px 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 768px) {
+      .section-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .spec-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .nav-links a {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="status-dot"></span>
+        <span>Прохоров Илья</span>
+        <span class="mono" style="color: var(--text-muted); font-size: 12px;">/ angel_lover</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#about">О себе</a>
+        <a href="#projects">Проекты</a>
+        <a href="#skills">Навыки</a>
+        <a href="#contact">Контакты</a>
+        <button class="theme-btn mono" id="themeToggle" aria-label="Переключить тему">LIGHT / DARK</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ПЕРВЫЙ ЭКРАН -->
+    <div class="hero">
+      <div class="handle mono">@angel_lover</div>
+      <h1>Прохоров Илья</h1>
+      <!-- ЗАМЕНИТЕ НА СВОЙ ТЕКСТ -->
+      <p class="lead">
+        Привет, я Илья Прохоров Backend инженер, мне 17 лет. Работаю с логикой и функционалом приложений и сайтов.
+      </p>
+      <div class="actions">
+        <!-- ВСТАВЬТЕ СВОИ ССЫЛКИ -->
+        <a href="https://t.me" target="_blank" rel="noopener" class="btn btn-primary">Написать в Telegram</a>
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-secondary mono">GitHub ↗</a>
+        <button class="btn btn-secondary mono" id="copyEmail" data-email="elya2461608@gmail.com">Скопировать Email</button>
+      </div>
+    </div>
+
+    <!-- О СЕБЕ -->
+    <section id="about">
+      <div class="section-grid">
+        <div class="section-label mono">01 / О себе</div>
+        <div class="section-content">
+          <h2>Подход к работе</h2>
+          <p>
+            Проектирую серверную часть так, чтобы она оставалась понятной и предсказуемой даже под нагрузкой. В работе делаю ставку на чистую архитектуру, продуманную схему данных и прозрачные контракты API — это экономит команде недели на поддержке и масштабировании.
+          </p>
+          <p>
+            Для меня бэкенд — это не просто запросы к базе, а фундамент, от которого напрямую зависит скорость развития продукта. Умею переводить размытые бизнес-требования в чёткие технические решения с понятными сроками и компромиссами.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПРОЕКТЫ / КЕЙСЫ -->
+    <section id="projects">
+      <div class="section-grid">
+        <div class="section-label mono">02 / Проекты</div>
+        <div class="section-content">   
+          <div class="cards">
+            <!-- КАРТОЧКА 1 -->
+            <article class="card">
+              <div>
+                <div class="card-meta mono">НАСТОЯЩЕЕ ВРЕМЯ</div>
+                <h3>В данный момент являюсь претендентом на стажировку в Т-Банк.</h3>
+                <p>Обучение проводилось на основе образования ВШЭ и ЦУ(5 лет обучения).</p>
+              </div>
+              <div class="tags mono">
+                <span class="tag">Тег 1</span>
+                <span class="tag">Тег 2</span>
+                <span class="tag">Тег 3</span>
+              </div>
+            </article>
+
+            <!-- КАРТОЧКА 2 -->
+            <article class="card">
+              <div>
+                <div class="card-meta mono">2025</div>
+                <h3>Работаю на основе бэкенда и создания сайтов больше года(официально не трудоустроен).</h3>
+                <p>Представляю Россию на международной олимпиаде(в командной разработке являюсь бэкэндом).</p>
+              </div>
+              <div class="tags mono">
+                <span class="tag">Тег 1</span>
+                <span class="tag">Тег 2</span>
+                <span class="tag">Тег 3</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- НАВЫКИ / СТЕК -->
+    <section id="skills">
+      <div class="section-grid">
+        <div class="section-label mono">03 / Компетенции</div>
+        <div class="section-content">
+          <div class="spec-list">
+            <div class="spec-row">
+              <div class="spec-key mono">Основное направление</div>
+              <div class="spec-val">Высокопроизводительный бэкенд, проектирование БД и оптимизация запросов</div>
+            </div>
+            <div class="spec-row">
+              <div class="spec-key mono">Инструменты</div>
+              <div class="spec-val">С++, С#, Python</div>
+            </div>
+            <div class="spec-row">
+              <div class="spec-key mono">Дополнительно</div>
+              <div class="spec-val">Языки, сертификаты или смежные области</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section id="contact" style="border-bottom: none;">
+      <div class="section-grid">
+        <div class="section-label mono">04 / Связь</div>
+        <div class="section-content">
+          <h2>Открыт к предложениям и вопросам</h2>
+          <p>Самый быстрый способ связаться со мной — написать в Telegram или на почту.</p>
+          <div class="actions">
+            <a href="https://t.me" target="_blank" rel="noopener" class="btn btn-primary mono">@angel_lover в Telegram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner mono">
+      <div>© 2026 Прохоров Илья (@angel_lover)</div>
+      <div class="footer-links">
+        <a href="https://t.me" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Переключение светлой и тёмной темы
+    const toggleBtn = document.getElementById('themeToggle');
+    const html = document.documentElement;
+
+    toggleBtn.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+    });
+
+    // Копирование email в буфер обмена
+    const copyBtn = document.getElementById('copyEmail');
+    copyBtn.addEventListener('click', () => {
+      const email = copyBtn.getAttribute('data-email');
+      navigator.clipboard.writeText(email).then(() => {
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = 'Скопировано ✓';
+        setTimeout(() => {
+          copyBtn.textContent = originalText;
+        }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>
